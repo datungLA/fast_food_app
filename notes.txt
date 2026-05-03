@@ -1,0 +1,76 @@
+1) Create project folder: Run npx create-expo-app 'project name' in terminal
+2) Reset project to barebone: npm run reset-project (enter y when prompted)
+3) Start project: npx expo start -c (-c flag to clear Metro bundler cache)
+4) View project on Iphone: download Expo Go on appstore and scan qr code on terminal
+5) Install NativeWind: https://www.nativewind.dev/docs/getting-started/installation
+    run npm install nativewind react-native-reanimated react-native-safe-area-context
+    run npm install --dev tailwindcss@^3.4.17 prettier-plugin-tailwindcss@^0.5.11 babel-preset-expo
+    run npx tailwindcss init
+    in tailwind.config.js replace content with
+        content: ["./app/**/*.{js,jsx,ts,tsx}", "./components/**/*.{js,jsx,ts,tsx}"],
+    in app dir add 'globals.css' with
+        @tailwind base;
+        @tailwind components;
+        @tailwind utilities;
+    in root dir create babel.config.js with
+        module.exports = function (api) {
+          api.cache(true);
+          return {
+            presets: [
+              ["babel-preset-expo", { jsxImportSource: "nativewind" }],
+              "nativewind/babel",
+            ],
+          };
+        };
+    in root dir create metro.config.js with
+        const { getDefaultConfig } = require("expo/metro-config");
+        const { withNativeWind } = require('nativewind/metro');
+
+        const config = getDefaultConfig(__dirname)
+
+        module.exports = withNativeWind(config, { input: './globals.css' })
+    import css file in app/_layout.tsx with import 'globals.css';
+    add "web": { "bundler": "metro",...} to app.json
+    in root dir create nativewind-env.d.ts with
+        /// <reference types="nativewind/types" />
+    in app/index.tsx replace code with
+        import "./global.css"
+        import { Text, View } from "react-native";
+
+        export default function Index() {
+          return (
+            <View className="flex-1 items-center justify-center bg-white">
+              <Text className="text-xl font-bold text-blue-500">
+                Welcome to Nativewind!
+              </Text>
+            </View>
+          );
+        }
+6) Import assets dir to root https://jsmastery.com/video-kit/d6633345-8797-4b96-8a4b-935618306d1d
+7) Import constants dir to root https://jsmastery.com/video-kit/d6633345-8797-4b96-8a4b-935618306d1d
+8) Import images.d.ts dir to root https://jsmastery.com/video-kit/d6633345-8797-4b96-8a4b-935618306d1d
+9) In app/_layout.tsx replace code with
+    import {SplashScreen, Stack} from "expo-router";
+    import './globals.css';
+    import {useFonts} from "expo-font";
+    import {useEffect} from "react";
+
+    export default function RootLayout() {
+      const [fontsLoaded, error] = useFonts({
+        "QuickSand-Bold": require('../assets/fonts/Quicksand-Bold.ttf'),
+        "QuickSand-Medium": require('../assets/fonts/Quicksand-Medium.ttf'),
+        "QuickSand-Regular": require('../assets/fonts/Quicksand-Regular.ttf'),
+        "QuickSand-SemiBold": require('../assets/fonts/Quicksand-SemiBold.ttf'),
+        "QuickSand-Light": require('../assets/fonts/Quicksand-Light.ttf'),
+      })
+      useEffect(()=> {
+        if(error) throw error;
+        if(fontsLoaded) SplashScreen.hideAsync();
+      }, [fontsLoaded, error])
+      return <Stack screenOptions={{headerShown: false}}/>;
+    }
+10) Install clsx with npm install clsx to use cn()
+*) app.json overview:
+    name: name of the project
+    slug: unique identifier of project used by Expo to define the URL of the project on the web
+    scheme: identifier to enable deep linking
