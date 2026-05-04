@@ -70,6 +70,13 @@
       return <Stack screenOptions={{headerShown: false}}/>;
     }
 10) Install clsx with npm install clsx to use cn()
+11) Git:
+    Create a repo on git
+    In project terminal -> git init -> git add . -> git commit -> git branch -M main -> git remote add origin -> git push -u origin main
+12) Appwrite:
+    create new project -> choose San Francisco region -> choose React Native -> choose iOS -> input Name & Bundle ID (remember this)
+        -> run npx expo install react-native-appwrite react-native-url-polyfill -> create .env in root and paste in credential
+        -> create lib dir in root -> in /lib create appwrite.ts with export const appwriteConfig = {endpoint: process.env.EXPO_PUBLIC_APPWRITE_ENDPOINT, platform: bundle ID, projectId: process.env.EXPO_PUBLIC_APPWRITE_PROJECT_ID}
 *) app.json overview:
     name: name of the project
     slug: unique identifier of project used by Expo to define the URL of the project on the web
